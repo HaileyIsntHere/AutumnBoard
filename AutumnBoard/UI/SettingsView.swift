@@ -49,7 +49,7 @@ struct SettingsView: View {
                     }
                     
                     Section("About") {
-                        Text("Release 0.1 (Build 1)")
+                        Text("Beta 1.0 (Build 1)")
                     }
                 }
             }

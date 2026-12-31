@@ -28,7 +28,7 @@ class PairingFile {
         if self.pairingExists {
             return
         } else {
-            Alert.showError(title: "No Pairing File", message: "Pairing file not found. Import your pairing file from iloader or idevice_pair in Settings.")
+            Alert.shared.showError(title: "No Pairing File", message: "Pairing file not found. Import your pairing file from iloader or idevice_pair in Settings.")
         }
     }
     
@@ -43,7 +43,7 @@ class PairingFile {
         do {
             try fileManager.copyItem(at: url, to: .pairingFileURL)
         } catch {
-            Alert.showError(title: "Import Failed", message: "Failed to copy Pairing File: \(NSLocalizedDescriptionKey)")
+            Alert.shared.showError(title: "Import Failed", message: "Failed to copy Pairing File: \(NSLocalizedDescriptionKey)")
         }
     }
 }

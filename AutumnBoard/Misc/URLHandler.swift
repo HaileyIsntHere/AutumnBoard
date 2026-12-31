@@ -16,7 +16,7 @@ class URLHandler {
             return
         }
         guard components.queryItems?.first(where: { $0.name == "hash" })?.value == hash else {
-            Alert.showError(title: "Invalid URL", message: "URL has an invalid hash")
+            Alert.shared.showError(title: "Invalid URL", message: "URL has an invalid hash")
             return
         }
         
@@ -31,7 +31,7 @@ class URLHandler {
             // horrible band aid fix bc url schemes were hanging it :3
             exit(0)
         } else {
-            Alert.showError(title: "Failed to open URL", message: "Failed to open app via URL scheme")
+            Alert.shared.showError(title: "Failed to open URL", message: "Failed to open app via URL scheme")
         }
     }
     

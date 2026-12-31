@@ -9,26 +9,25 @@ import Foundation
 import UIKit
 
 extension UIApplication {
-    func rootWindow() -> UIViewController {
-        //        getting the all scenes
-                let scenes = UIApplication.shared.connectedScenes
-        //        getting windowScene from scenes
-                let windowScene = scenes.first as? UIWindowScene
-        //        getting window from windowScene
-                let window = windowScene?.windows.first
-        //        getting the root view controller
-                return window?.rootViewController ?? UIViewController()
+    func rootWindow() -> UIViewController? {
+        // get view controller without using deprecated methods
+        let scenes = UIApplication.shared.connectedScenes
+        let windowScene = scenes.first as? UIWindowScene
+        let window = windowScene?.windows.first
+        return window?.rootViewController
     }
 }
 
 class Alert {
+    static var shared = Alert()
+    
     var alert = UIAlertController(title: "", message: "", preferredStyle: .alert)
     
      func showLoadingAlert() {
          alert.title = "Please wait..."
          alert.message = "Extracting DEB package. This may take up to 20 seconds."
          
-        let vc = UIApplication.shared.rootWindow()
+         guard let vc = UIApplication.shared.rootWindow() else { return }
         
         vc.present(alert, animated: false)
     }
@@ -40,8 +39,7 @@ class Alert {
     @MainActor
     func chooseTheme(themeNames: [String]) async -> String? {
         await withCheckedContinuation { continuation in
-            let vc = UIApplication.shared.rootWindow()
-            if vc == UIViewController()  {
+            guard let vc = UIApplication.shared.rootWindow() else {
                 continuation.resume(returning: nil)
                 return
             }
@@ -63,10 +61,12 @@ class Alert {
         }
     }
     
-    static func showError(title: String, message: String) {
+    func showError(title: String, message: String) {
+        alert.dismiss(animated: false)
+        
         let errorAlert = UIAlertController(title: title, message: message, preferredStyle: .alert)
         
-        let vc = UIApplication.shared.rootWindow()
+        guard let vc = UIApplication.shared.rootWindow() else { return }
         
         let action = UIAlertAction(title: "OK", style: .default) { _ in
             errorAlert.dismiss(animated: false)
@@ -77,5 +77,3 @@ class Alert {
         vc.present(errorAlert, animated: false)
     }
 }
-
-var alertUi = Alert()

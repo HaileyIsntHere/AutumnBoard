@@ -22,7 +22,7 @@ enum Connection {
     case loopbackable
 }
 
-extension String: LocalizedError {
+extension String: @retroactive LocalizedError {
     public var errorDescription: String? { return self }
 }
 

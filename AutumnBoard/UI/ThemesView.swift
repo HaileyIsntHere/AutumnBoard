@@ -50,7 +50,7 @@ struct ThemesView: View {
                                         do {
                                             try themes.installTheme(name: theme.name, theme: theme)
                                         } catch {
-                                            Alert.showError(title: "Error", message: error.localizedDescription)
+                                            Alert.shared.showError(title: "Error", message: error.localizedDescription)
                                         }
                                     }
                                     

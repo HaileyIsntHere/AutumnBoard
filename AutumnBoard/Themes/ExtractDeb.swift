@@ -33,7 +33,7 @@ class ExtractDeb {
         
         guard fileManager.displayName(atPath: url.path).contains(".deb") else {
             await MainActor.run {
-                Alert.showError(title: "Invalid File", message: "File is not a DEB package.")
+                Alert.shared.showError(title: "Invalid File", message: "File is not a DEB package.")
             }
             return
         }
@@ -46,13 +46,13 @@ class ExtractDeb {
             } catch {
                 print(error.localizedDescription)
                 await MainActor.run {
-                    Alert.showError(title: "Invalid DEB", message: "File is not a valid DEB package.")
+                    Alert.shared.showError(title: "Invalid DEB", message: "File is not a valid DEB package.")
                 }
                 return
             }
         
         await MainActor.run {
-            alertUi.showLoadingAlert()
+            Alert.shared.showLoadingAlert()
         }
             
             var decompressedData = Data()
@@ -62,14 +62,13 @@ class ExtractDeb {
             } catch {
                 print("An error occured decompressing data.tar.xz")
                 await MainActor.run {
-                    alertUi.hideLoadingAlert()
-                    Alert.showError(title: "Failed to decompress", message: "Failed to decompress the DEB file.")
+                    Alert.shared.showError(title: "Failed to decompress", message: "Failed to decompress the DEB file.")
                 }
                 return
             }
 
-        let tempPath = URL.libraryDirectory.appending(path: "unexpanded-deb")
-        let dataPath = URL.libraryDirectory.appending(path: "data-temp")
+        let tempPath = URL.temporaryDirectory.appending(path: "unexpanded-deb")
+        let dataPath = URL.temporaryDirectory.appending(path: "data-temp")
 
             do {
         try decompressedData.write(to: tempPath)
@@ -83,8 +82,7 @@ class ExtractDeb {
             } catch {
                 print("Failed to unexpand data.tar")
                 await MainActor.run {
-                    alertUi.hideLoadingAlert()
-                    Alert.showError(title: "Invalid DEB", message: "File is not a valid DEB package.")
+                    Alert.shared.showError(title: "Invalid DEB", message: "File is not a valid DEB package.")
                 }
                 return
             }
@@ -101,7 +99,7 @@ class ExtractDeb {
                 let themeNames = themesInFile.map(\.lastPathComponent)
                 guard !themeNames.isEmpty else {
                     await MainActor.run {
-                        alertUi.hideLoadingAlert()
+                        Alert.shared.hideLoadingAlert()
                     }
                     return
                 }
@@ -111,9 +109,9 @@ class ExtractDeb {
                 if themesInFile.count == 1 {
                     name = themeNames[0]
                 } else {
-                    guard let selectedTheme = await alertUi.chooseTheme(themeNames: themeNames) else { return }
+                    guard let selectedTheme = await Alert.shared.chooseTheme(themeNames: themeNames) else { return }
                     name = selectedTheme
-                    await MainActor.run { alertUi.showLoadingAlert() }
+                    await MainActor.run { Alert.shared.showLoadingAlert() }
                 }
                 
         let themePath = dataPath.appending(path: "var/jb/Library/Themes/\(name)/IconBundles")
@@ -133,14 +131,13 @@ class ExtractDeb {
                 let theme = Theme(id: uuid, name: name, icons: icons)
                 await MainActor.run {
                     themes.themes.append(theme)
-                    alertUi.hideLoadingAlert()
+                    Alert.shared.hideLoadingAlert()
                 }
                 
             } catch {
                 print("Failed to copy theme from extracted DEB: \(error.localizedDescription)")
                 await MainActor.run {
-                    alertUi.hideLoadingAlert()
-                    Alert.showError(title: "Invalid DEB", message: "No themes were found in the DEB file.")
+                    Alert.shared.showError(title: "Invalid DEB", message: "No themes were found in the DEB file.")
                 }
             }
     }

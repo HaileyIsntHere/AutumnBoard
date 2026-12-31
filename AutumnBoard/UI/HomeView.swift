@@ -38,7 +38,7 @@ struct HomeView: View {
                             do {
                                 try ThemeBuilder.updateTheme()
                             } catch {
-                                Alert.showError(title: "Error", message: error.localizedDescription)
+                                Alert.shared.showError(title: "Error", message: error.localizedDescription)
                             }
                         }
                         
@@ -46,7 +46,7 @@ struct HomeView: View {
                             do {
                                 try themes.installTheme(name: themes.themes[themes.currentTheme].name, theme: themes.themes[themes.currentTheme])
                             } catch {
-                                Alert.showError(title: "Error", message: error.localizedDescription)
+                                Alert.shared.showError(title: "Error", message: error.localizedDescription)
                             }
                         }
                         
