@@ -4,6 +4,7 @@
 
 ## User settings
 src/AutumnBoard.xcodeproj/xcuserdata/
+src/AutumnBoard.xcodeproj/project.xcworkspace/xcuserdata/
 
 ## Obj-C/Swift specific
 *.hmap

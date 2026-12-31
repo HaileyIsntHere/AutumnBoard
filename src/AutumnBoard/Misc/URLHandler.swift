@@ -27,7 +27,8 @@ class URLHandler {
         let appDidOpen = openApp(bundleID)
         
         if appDidOpen {
-            return
+            // horrible band aid fix bc url schemes were hanging it :3
+            exit(0)
         } else {
             Alert.showError(title: "Failed to open URL", message: "Failed to open app via URL scheme")
         }

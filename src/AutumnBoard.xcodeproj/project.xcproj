@@ -44,7 +44,7 @@
             "Frameworks/IDevice.xcframework",
           ],
           "attributes": {
-            "Frameworks/IDevice.xcframework": { "header-preservation": "remove-on-copy" },
+            "Frameworks/IDevice.xcframework": { "code-sign-on-copy": true, "header-preservation": "remove-on-copy" },
           },
         },
       ],
@@ -107,7 +107,7 @@
           "@executable_path/Frameworks",
         ],
         "MARKETING_VERSION": "0.1",
-        "PRODUCT_BUNDLE_IDENTIFIER": "dev.pngn7105.AutumnBoard",
+        "PRODUCT_BUNDLE_IDENTIFIER": "dev.HaileyIsntHere.AutumnBoard",
         "PRODUCT_NAME": "$(TARGET_NAME)",
         "STRING_CATALOG_GENERATE_SYMBOLS": "YES",
         "SUPPORTED_PLATFORMS": "iphoneos iphonesimulator",

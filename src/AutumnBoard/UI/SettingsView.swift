@@ -9,11 +9,7 @@ import SwiftUI
 internal import UniformTypeIdentifiers
 
 struct SettingsView: View {
-    @State private var lcMode: Bool = false {
-        didSet {
-            UserDefaults.standard.set(lcMode, forKey: "LCMode")
-        }
-    }
+    @AppStorage("LCMode") private var lcMode: Bool = false
     @State private var pickerShown: Bool = false
     @State private var deletePresented: Bool = false
     
@@ -50,6 +46,10 @@ struct SettingsView: View {
                                     .foregroundStyle(.secondary)
                             }
                         }
+                    }
+                    
+                    Section("About") {
+                        Text("Release 0.1 (Build 1)")
                     }
                 }
             }
