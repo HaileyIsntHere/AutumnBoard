@@ -8,8 +8,8 @@
 import Combine
 import Foundation
 import NVHTarGzip_Swift
-import SwiftUI
 import SWCompression
+import SwiftUI
 
 enum SelectType {
     case none
@@ -33,7 +33,6 @@ class ExtractDeb {
         
         guard fileManager.displayName(atPath: url.path).contains(".deb") else {
             await MainActor.run {
-                alertUi.hideLoadingAlert()
                 Alert.showError(title: "Invalid File", message: "File is not a DEB package.")
             }
             return
@@ -47,11 +46,14 @@ class ExtractDeb {
             } catch {
                 print(NSLocalizedDescriptionKey)
                 await MainActor.run {
-                    alertUi.hideLoadingAlert()
                     Alert.showError(title: "Invalid DEB", message: "File is not a valid DEB package.")
                 }
                 return
             }
+        
+        await MainActor.run {
+            alertUi.showLoadingAlert()
+        }
             
             var decompressedData = Data()
             

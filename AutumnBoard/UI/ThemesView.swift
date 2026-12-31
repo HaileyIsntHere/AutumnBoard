@@ -103,8 +103,6 @@ struct ThemesView: View {
                                 await themes.importTheme(url)
                             }
                         case .deb:
-                            alertUi.showLoadingAlert()
-                            
                             Task {
                                 await extractDeb.importDeb(url)
                             }

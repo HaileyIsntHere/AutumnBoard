@@ -206,9 +206,7 @@ class ThemeBuilder {
     }
     
     static func installProfile(_ profile: Data) throws {
-        guard let vc = UIApplication.shared.windows.first?.rootViewController else {
-            return
-        }
+        let vc = UIApplication.shared.rootWindow()
         
         guard let url = URL(string: "data:application/x-apple-aspen-config;base64,\(profile.base64EncodedString())") else {
             throw NSError(domain: "ProfileInstall", code: 1, userInfo: [NSLocalizedDescriptionKey: "Failed to encode plist as URL"])
