@@ -52,6 +52,7 @@ class Themes {
     
     func importTheme(_ url: URL) async {
         let fileManager = FileManager.default
+        let uuid = UUID()
         
         let didStartAccessing = url.startAccessingSecurityScopedResource()
         defer {
@@ -70,7 +71,7 @@ class Themes {
                 
                 let contents = try fileManager.contentsOfDirectory(at: url, includingPropertiesForKeys: [.contentTypeKey, .nameKey])
                 let icons = contents.map(\.lastPathComponent)
-                let saveURL = URL.documentsDirectory.appending(path: "themes/\(name)")
+                let saveURL = URL.documentsDirectory.appending(path: "themes/\(uuid.uuidString)")
                 let themesURL = saveURL.deletingLastPathComponent()
                 
                 try fileManager.createDirectory(at: themesURL, withIntermediateDirectories: true)
@@ -81,7 +82,7 @@ class Themes {
                     }
                 }
                 
-                let theme = Theme(name: name, icons: icons)
+                let theme = Theme(id: uuid, name: name, icons: icons)
                 self.themes.append(theme)
             } catch {
                 print("Failed to import theme from directory: \(error.localizedDescription)")

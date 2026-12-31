@@ -44,7 +44,7 @@ class ExtractDeb {
                 let getDataTar = try extractDataTar(from: url)
                 dataTar = getDataTar.data
             } catch {
-                print(NSLocalizedDescriptionKey)
+                print(error.localizedDescription)
                 await MainActor.run {
                     Alert.showError(title: "Invalid DEB", message: "File is not a valid DEB package.")
                 }
@@ -68,8 +68,8 @@ class ExtractDeb {
                 return
             }
 
-        let tempPath = URL.temporaryDirectory.appending(path: "unexpanded-deb")
-        let dataPath = URL.temporaryDirectory.appending(path: "data-temp")
+        let tempPath = URL.libraryDirectory.appending(path: "unexpanded-deb")
+        let dataPath = URL.libraryDirectory.appending(path: "data-temp")
 
             do {
         try decompressedData.write(to: tempPath)
@@ -119,7 +119,8 @@ class ExtractDeb {
         let themePath = dataPath.appending(path: "var/jb/Library/Themes/\(name)/IconBundles")
         let contents = try fileManager.contentsOfDirectory(at: themePath, includingPropertiesForKeys: [.contentTypeKey, .nameKey])
         let icons = contents.map(\.lastPathComponent)
-                let newPath = URL.documentsDirectory.appending(path: "themes/".appending(UUID().uuidString))
+        let uuid: UUID = UUID()
+        let newPath = URL.documentsDirectory.appending(path: "themes/".appending(uuid.uuidString))
         try fileManager.createDirectory(at: newPath, withIntermediateDirectories: true)
 
         for itemURL in contents {
@@ -129,14 +130,14 @@ class ExtractDeb {
         try fileManager.removeItem(at: dataPath)
                 
                 
-                let theme = Theme(name: name, icons: icons)
+                let theme = Theme(id: uuid, name: name, icons: icons)
                 await MainActor.run {
                     themes.themes.append(theme)
                     alertUi.hideLoadingAlert()
                 }
                 
             } catch {
-                print("Failed to copy theme from extracted DEB: \(NSLocalizedDescriptionKey)")
+                print("Failed to copy theme from extracted DEB: \(error.localizedDescription)")
                 await MainActor.run {
                     alertUi.hideLoadingAlert()
                     Alert.showError(title: "Invalid DEB", message: "No themes were found in the DEB file.")

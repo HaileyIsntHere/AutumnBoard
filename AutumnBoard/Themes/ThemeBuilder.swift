@@ -74,7 +74,7 @@ class ThemeBuilder {
         plistEncoder.outputFormat = .xml
         let profileUUID = UUID().uuidString
         var themeProfile = ThemeProfile(payloadContent: [], payloadDisplayName: "Theme - \(theme.name) - \(profileUUID.components(separatedBy: "-").first!)", payloadIdentifier: "com.autumnboard.\(UUID().uuidString)")
-        let themePath = URL.documentsDirectory.appending(path: "themes/\(theme.name)")
+        let themePath = URL.documentsDirectory.appending(path: "themes/\(theme.id.uuidString)")
         let hash: String
         let lcMode = UserDefaults.standard.bool(forKey: "LCMode")
         var themedApps = previouslyThemedApps
