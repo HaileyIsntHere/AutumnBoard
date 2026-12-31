@@ -8,15 +8,14 @@ Jailed iOS Theme manager using idevice
 - No jailbreak or TrollStore required
 - Easy to use theme installing and updating
 
-## iOS Icon Theme Modes
-- Light mode works as intended.
-- Dark mode works with icons but isn't dark - use a dark icon pack.
-- Clear and tinted modes do work and do tint the icons but they look a bit odd.
+## Public Beta
+AutumnBoard is currently released in a public beta state. Expect there to be bugs. If you encounter a bug, open an issue.
 
 ## Building
-Add the latest IDevice.xcframework from [here](https://github.com/jkcoxson/idevice/actions) and then the Xcode project normally.
+Add the latest IDevice.xcframework from [here](https://github.com/jkcoxson/idevice/actions) and then build the Xcode project normally.
 
 ## Acknowledgements
 - [Stossy11](https://github.com/Stossy11) - Development assistance and moral support
 - [jkcoxson](https://github.com/jkcoxson) - idevice
 - [Spidy123222](https://github.com/Spidy123222) - Development assistance
+- [LiveContainer](https://github.com/LiveContainer/LiveContainer) - Profile installation
