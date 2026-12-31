@@ -63,3 +63,6 @@ fastlane/test_output
 
 ## Frameworks
 src/AutumnBoard/Frameworks/
+
+## .DS_Store files
+.DS_Store*
