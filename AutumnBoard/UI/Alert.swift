@@ -7,6 +7,7 @@
 
 import Foundation
 import UIKit
+internal import UniformTypeIdentifiers
 
 extension UIApplication {
     func rootWindow() -> UIViewController? {

@@ -62,8 +62,3 @@ struct HomeView: View {
         }
     }
 }
-
-#Preview {
-    @Previewable @State var currentTab = "Home"
-    HomeView(currentTab: $currentTab)
-}

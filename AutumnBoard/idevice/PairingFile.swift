@@ -24,14 +24,6 @@ class PairingFile {
         fileManager.fileExists(atPath: URL.pairingFileURL.path)
     }
     
-    static func checkPairing() {
-        if self.pairingExists {
-            return
-        } else {
-            Alert.shared.showError(title: "No Pairing File", message: "Pairing file not found. Import your pairing file from iloader or idevice_pair in Settings.")
-        }
-    }
-    
     static func importPairing(_ url: URL) {
         let didStartAccessing = url.startAccessingSecurityScopedResource()
         defer {
