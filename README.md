@@ -14,6 +14,9 @@ AutumnBoard is currently released in a public beta state. Expect there to be bug
 ## Installing
 Download the latest IPA from releases and install it with your favourite signer. If you install in LiveContainer, make sure to enable the LiveContainer mode in settings. An AltSource will be available once there is a stable release.
 
+## Where do I get themes?
+You can import any theme for a jailbroken device from a .deb file, or find many theme zip files on [Havoc Repo](https://havoc.app/search?category=Themes&sort=Popular).
+
 ## Building
 Download the latest IDevice.xcframework from [here](https://github.com/jkcoxson/idevice/actions), import it to the AutumnBoard/Frameworks directory (create it), and then build the Xcode project normally.
 
