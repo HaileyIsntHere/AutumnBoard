@@ -10,19 +10,20 @@ import Foundation
 
 class URLHandler {
     static func handleURL(_ url: URL) {
-        guard url.scheme?.lowercased() == "autumnboard" else { return }
+        guard url.scheme?.lowercased() == "autumnboard" && url.host == "open-app" else { return }
         guard let hash = UserDefaults.standard.string(forKey: "Hash") else { return }
-        guard url.path.contains(hash) else {
-            Alert.showError(title: "Invalid URL", message: "URL call came from an external app")
+        guard let components = URLComponents(url: url, resolvingAgainstBaseURL: true) else {
+            return
+        }
+        guard components.queryItems?.first(where: { $0.name == "hash" })?.value == hash else {
+            Alert.showError(title: "Invalid URL", message: "URL has an invalid hash")
             return
         }
         
-        guard let bundleID = url.host() else {
+        guard let bundleID = components.queryItems?.first(where: { $0.name == "bundle" })?.value else {
             print("No bundle ID passed to URL scheme")
             return
         }
-        
-        print(bundleID)
         
         let appDidOpen = openApp(bundleID)
         

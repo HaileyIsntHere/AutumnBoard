@@ -93,10 +93,10 @@ class ThemeBuilder {
                 let url: String
                 
                 if lcMode {
-                    let tempUrl = "autumnboard://".appending(app.bundle).appending("/\(hash)")
-                    url = "livecontainer://open-app?".appending(tempUrl.base64())
+                    let tempUrl = "autumnboard://open-app?bundle=\(app.bundle)&hash=\(hash)"
+                    url = "livecontainer://open-web-page?url=\(tempUrl.base64())"
                 } else {
-                    url = "autumnboard://".appending(app.bundle).appending("/\(hash)")
+                    url = "autumnboard://open-app?bundle=\(app.bundle)&hash=\(hash)"
                 }
                 
                 do {
