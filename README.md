@@ -11,6 +11,9 @@ Jailed iOS Theme manager using idevice
 ## Public Beta
 AutumnBoard is currently released in a public beta state. Expect there to be bugs. If you encounter a bug, open an issue.
 
+## Installing
+Download the latest IPA from releases and install it with your favourite signer. If you install in LiveContainer, make sure to enable the LiveContainer mode in settings. An AltSource will be available once there is a stable release.
+
 ## Building
 Add the latest IDevice.xcframework from [here](https://github.com/jkcoxson/idevice/actions) and then build the Xcode project normally.
 
