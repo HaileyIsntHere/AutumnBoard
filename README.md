@@ -15,7 +15,7 @@ AutumnBoard is currently released in a public beta state. Expect there to be bug
 Download the latest IPA from releases and install it with your favourite signer. If you install in LiveContainer, make sure to enable the LiveContainer mode in settings. An AltSource will be available once there is a stable release.
 
 ## Building
-Add the latest IDevice.xcframework from [here](https://github.com/jkcoxson/idevice/actions) and then build the Xcode project normally.
+Download the latest IDevice.xcframework from [here](https://github.com/jkcoxson/idevice/actions), import it to the project, and then build the Xcode project normally.
 
 ## Acknowledgements
 - [Stossy11](https://github.com/Stossy11) - Development assistance and moral support
