@@ -1,0 +1,260 @@
+{
+  "features" : [
+    "refractivity"
+  ],
+  "fill" : {
+    "linear-gradient" : [
+      "srgb:1.00000,0.66936,0.17306,1.00000",
+      "srgb:1.00000,0.21342,0.05611,1.00000"
+    ]
+  },
+  "groups" : [
+    {
+      "blur-material" : 0.5,
+      "layers" : [
+        {
+          "fill" : {
+            "solid" : "extended-gray:1.00000,1.00000"
+          },
+          "image-name" : "Vector-4.svg",
+          "name" : "Vector-4",
+          "position" : {
+            "scale" : 0.9,
+            "translation-in-points" : [
+              -268.4354385129802,
+              255.41484588495314
+            ]
+          }
+        },
+        {
+          "fill-specializations" : [
+            {
+              "value" : {
+                "linear-gradient" : [
+                  "display-p3:1.00000,1.00000,1.00000,1.00000",
+                  "display-p3:0.92285,0.37152,0.18774,1.00000"
+                ],
+                "orientation" : {
+                  "start" : {
+                    "x" : 0.28260837586918985,
+                    "y" : 0.7166863341496467
+                  },
+                  "stop" : {
+                    "x" : 0.0355716146173887,
+                    "y" : 0.9490871994994107
+                  }
+                }
+              }
+            },
+            {
+              "appearance" : "dark",
+              "value" : {
+                "linear-gradient" : [
+                  "display-p3:0.95068,0.68457,0.29224,1.00000",
+                  "display-p3:0.07440,0.07452,0.07343,1.00000"
+                ],
+                "orientation" : {
+                  "start" : {
+                    "x" : 0.27712499280878883,
+                    "y" : 0.6778185195765709
+                  },
+                  "stop" : {
+                    "x" : 0.05766443655062937,
+                    "y" : 0.9629267635110536
+                  }
+                }
+              }
+            }
+          ],
+          "image-name" : "Vector-3.svg",
+          "name" : "Vector-3",
+          "position" : {
+            "scale" : 0.9,
+            "translation-in-points" : [
+              66.24390734982376,
+              -57.13192334576547
+            ]
+          }
+        }
+      ],
+      "position" : {
+        "scale" : 1,
+        "translation-in-points" : [
+          18.689711694796642,
+          -1.1241286648385085
+        ]
+      },
+      "shadow" : {
+        "kind" : "neutral",
+        "opacity" : 0.5
+      },
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.2
+      }
+    },
+    {
+      "blur-material" : 0.1,
+      "layers" : [
+        {
+          "fill-specializations" : [
+            {
+              "value" : {
+                "linear-gradient" : [
+                  "display-p3:0.95000,0.95000,0.95000,0.30000",
+                  "extended-gray:1.00000,1.00000"
+                ],
+                "orientation" : {
+                  "start" : {
+                    "x" : 0.5,
+                    "y" : 1
+                  },
+                  "stop" : {
+                    "x" : 0.5,
+                    "y" : 0
+                  }
+                }
+              }
+            },
+            {
+              "appearance" : "dark",
+              "value" : {
+                "linear-gradient" : [
+                  "display-p3:0.53271,0.23901,0.12610,0.30000",
+                  "display-p3:0.95068,0.68457,0.29004,1.00000"
+                ],
+                "orientation" : {
+                  "start" : {
+                    "x" : 0.5,
+                    "y" : 1
+                  },
+                  "stop" : {
+                    "x" : 0.5,
+                    "y" : 0
+                  }
+                }
+              }
+            }
+          ],
+          "glass" : true,
+          "image-name" : "Vector-2.svg",
+          "name" : "Vector-2",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              -18.364211694796722,
+              -147.6573125
+            ]
+          }
+        }
+      ],
+      "position" : {
+        "scale" : 1,
+        "translation-in-points" : [
+          18.689711694796642,
+          -1.1241286648385085
+        ]
+      },
+      "refractivity" : {
+        "depth" : 0.2083984375,
+        "enabled" : true,
+        "strength" : 0.2281640625
+      },
+      "shadow" : {
+        "kind" : "layer-color",
+        "opacity" : 0.5
+      },
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.5
+      }
+    },
+    {
+      "blur-material" : 0.3,
+      "layers" : [
+        {
+          "fill" : {
+            "solid" : "extended-gray:1.00000,0.60000"
+          },
+          "glass" : true,
+          "image-name" : "Vector-2.svg",
+          "name" : "Vector-2",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              0.32549999999991996,
+              0.22550000000001091
+            ]
+          }
+        }
+      ],
+      "refractivity" : {
+        "depth" : 0.3031640625,
+        "enabled" : true,
+        "strength" : 0.2934765625
+      },
+      "shadow" : {
+        "kind" : "layer-color",
+        "opacity" : 0.5
+      },
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.6
+      }
+    },
+    {
+      "blur-material" : 0.3,
+      "layers" : [
+        {
+          "fill" : {
+            "linear-gradient" : [
+              "display-p3:0.95000,0.95000,0.95000,0.50000",
+              "extended-gray:1.00000,0.20000"
+            ],
+            "orientation" : {
+              "start" : {
+                "x" : 0.5,
+                "y" : 1
+              },
+              "stop" : {
+                "x" : 0.5,
+                "y" : 0
+              }
+            }
+          },
+          "glass" : true,
+          "image-name" : "Vector-2.svg",
+          "name" : "Vector-2",
+          "position" : {
+            "scale" : 1,
+            "translation-in-points" : [
+              0.32549999999991996,
+              144.3270625
+            ]
+          }
+        }
+      ],
+      "position" : {
+        "scale" : 1,
+        "translation-in-points" : [
+          0,
+          4.125
+        ]
+      },
+      "shadow" : {
+        "kind" : "layer-color",
+        "opacity" : 0.5
+      },
+      "translucency" : {
+        "enabled" : true,
+        "value" : 0.6
+      }
+    }
+  ],
+  "supported-platforms" : {
+    "circles" : [
+      "watchOS"
+    ],
+    "squares" : "shared"
+  }
+}
