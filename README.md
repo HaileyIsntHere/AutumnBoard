@@ -15,7 +15,7 @@ AutumnBoard is currently released in a public beta state. Expect there to be bug
 Download the latest IPA from releases and install it with your favourite signer. If you install in LiveContainer, make sure to enable the LiveContainer mode in settings. An AltSource will be available once there is a stable release.
 
 ## App Exceptions
-For any apps that have their own URL scheme, AutumnBoard will create app clips using their own URL scheme to make launching faster. However, if an app does not work this way, go into the Manage Exceptions area in settings and add the app as an exception. Adding an exception will make it launch through AutumnBoard like apps that do not have a URL scheme. Any system apps contain automatic exceptions.
+For any apps that have their own URL scheme, AutumnBoard will create app clips using their own URL scheme to make launching faster. However, if an app does not work this way, go into the Manage Exceptions area in settings and add the app as an exception. Adding an exception will make it launch through AutumnBoard like apps that do not have a URL scheme. System apps contain automatic exceptions.
 
 ## Where do I get themes?
 You can import any theme for a jailbroken device from a .deb file, or find many theme zip files on [Havoc Repo](https://havoc.app/search?category=Themes&sort=Popular).
