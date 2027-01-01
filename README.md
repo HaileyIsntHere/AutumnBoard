@@ -25,3 +25,4 @@ Download the latest IDevice.xcframework from [here](https://github.com/jkcoxson/
 - [jkcoxson](https://github.com/jkcoxson) - idevice
 - [Spidy123222](https://github.com/Spidy123222) - Development assistance
 - [LiveContainer](https://github.com/LiveContainer/LiveContainer) - Profile installation
+- Transistor - App Icon

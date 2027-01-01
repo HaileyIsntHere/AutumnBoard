@@ -7,7 +7,7 @@
 
 import Foundation
 
-struct Theme: Identifiable, Codable, Equatable {
+struct Theme: Identifiable, Codable, Equatable, Hashable {
     var id = UUID()
     let name: String
     let icons: [String]

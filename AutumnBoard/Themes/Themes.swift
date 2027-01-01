@@ -10,6 +10,8 @@ import SwiftUI
 
 @Observable
 class Themes {
+    static var shared = Themes()
+    
     let decoder = JSONDecoder()
     let encoder = JSONEncoder()
     let storeURL = URL.documentsDirectory.appending(path: "themes.json")
@@ -124,5 +126,3 @@ class Themes {
         self.themes = []
     }
 }
-
-var themes = Themes()

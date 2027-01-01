@@ -18,6 +18,8 @@ enum SelectType {
 }
 
 class ExtractDeb {
+    static var shared = ExtractDeb()
+    
     func importDeb(_ url: URL) async {
         
         
@@ -29,6 +31,10 @@ class ExtractDeb {
             if didStartAccessing {
                 url.stopAccessingSecurityScopedResource()
             }
+        }
+        
+        await MainActor.run {
+            Alert.shared.showLoadingAlert()
         }
         
         guard fileManager.displayName(atPath: url.path).contains(".deb") else {
@@ -130,7 +136,7 @@ class ExtractDeb {
                 
                 let theme = Theme(id: uuid, name: name, icons: icons)
                 await MainActor.run {
-                    themes.themes.append(theme)
+                    Themes.shared.themes.append(theme)
                     Alert.shared.hideLoadingAlert()
                 }
                 
@@ -184,5 +190,3 @@ class ExtractDeb {
         throw NSError(domain: "DebExtractor", code: 3, userInfo: [NSLocalizedDescriptionKey: "data.tar not found"])
     }
 }
-
-var extractDeb = ExtractDeb()

@@ -21,7 +21,7 @@ struct MainTabView: View {
                      Label("Home", systemImage: "house")
                  }
 
-             ThemesView(tabPath: $currentTab)
+             ThemesView()
                  .tag("Themes")
                  .tabItem {
                      Label("Themes", systemImage: "paintbrush.fill")

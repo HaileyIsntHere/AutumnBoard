@@ -27,7 +27,7 @@ struct HomeView: View {
                             Text("Current Theme:")
                                 .font(.caption)
                             
-                            Text(themes.themes.count != 0 ? themes.themes[themes.currentTheme].name : "No Theme")
+                            Text(Themes.shared.themes.count != 0 ? Themes.shared.themes[Themes.shared.currentTheme].name : "No Theme")
                                 .font(.headline)
                         }
                     }
@@ -44,7 +44,7 @@ struct HomeView: View {
                         
                         Button("Rebuild Current Theme") {
                             do {
-                                try themes.installTheme(name: themes.themes[themes.currentTheme].name, theme: themes.themes[themes.currentTheme])
+                                try Themes.shared.installTheme(name: Themes.shared.themes[Themes.shared.currentTheme].name, theme: Themes.shared.themes[Themes.shared.currentTheme])
                             } catch {
                                 Alert.shared.showError(title: "Error", message: error.localizedDescription)
                             }

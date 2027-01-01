@@ -78,7 +78,7 @@ class ThemeBuilder {
         let hash: String
         let lcMode = UserDefaults.standard.bool(forKey: "LCMode")
         var themedApps = previouslyThemedApps
-        themes.currentTheme = themes.themes.firstIndex(of: theme)!
+        Themes.shared.currentTheme = Themes.shared.themes.firstIndex(of: theme)!
         
         if let coolVar = UserDefaults.standard.string(forKey: "Hash") {
             hash = coolVar
@@ -193,7 +193,7 @@ class ThemeBuilder {
             
             if !appsToInclude.isEmpty {
                 do {
-                    try buildTheme(name: themes.themes[themes.currentTheme].name, installedApps: appsToInclude, theme: themes.themes[themes.currentTheme], previouslyThemedApps: decoded)
+                    try buildTheme(name: Themes.shared.themes[Themes.shared.currentTheme].name, installedApps: appsToInclude, theme: Themes.shared.themes[Themes.shared.currentTheme], previouslyThemedApps: decoded)
                 } catch {
                     throw NSError(domain: "ThemeBuilder", code: 0, userInfo: [NSLocalizedDescriptionKey: error.localizedDescription])
                 }

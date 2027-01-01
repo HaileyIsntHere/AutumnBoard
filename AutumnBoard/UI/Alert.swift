@@ -26,7 +26,7 @@ class Alert {
     
      func showLoadingAlert() {
          alert.title = "Please wait..."
-         alert.message = "Extracting DEB package. This may take up to 20 seconds."
+         alert.message = "Extracting DEB package. This may take some time."
          
          guard let vc = UIApplication.shared.rootWindow() else { return }
         
