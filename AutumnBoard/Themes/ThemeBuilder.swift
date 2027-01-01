@@ -79,6 +79,19 @@ class ThemeBuilder {
         let lcMode = UserDefaults.standard.bool(forKey: "LCMode")
         var themedApps = previouslyThemedApps
         Themes.shared.currentTheme = Themes.shared.themes.firstIndex(of: theme)!
+        var exceptions: [String] {
+            if let data = UserDefaults.standard.data(forKey: "Exceptions") {
+                do {
+                    return try JSONDecoder().decode([String].self, from: data)
+                } catch {
+                    print("Failed to decode exceptions")
+                    return []
+                }
+            } else {
+                return []
+            }
+        }
+        let hardExceptions: [String] = ["com.apple.mobilesafari", "com.apple.camera", "com.apple.Maps", "com.apple.VoiceMemos", "com.apple.tips", "com.apple.Preferences", "ch.protonmail.protonmail", "com.apple.Bridge"]
         
         if let coolVar = UserDefaults.standard.string(forKey: "Hash") {
             hash = coolVar
@@ -92,11 +105,15 @@ class ThemeBuilder {
                 let iconData: Data
                 let url: String
                 
-                if lcMode {
-                    let tempUrl = "autumnboard://open-app?bundle=\(app.bundle)&hash=\(hash)"
-                    url = "livecontainer://open-web-page?url=\(tempUrl.base64())"
+                if let urlScheme = app.urlScheme, !(hardExceptions.contains(app.bundle)), !(exceptions.contains(app.bundle)) {
+                    url = urlScheme.appending("://")
                 } else {
-                    url = "autumnboard://open-app?bundle=\(app.bundle)&hash=\(hash)"
+                    if lcMode {
+                        let tempUrl = "autumnboard://open-app?bundle=\(app.bundle)&hash=\(hash)"
+                        url = "livecontainer://open-web-page?url=\(tempUrl.base64())"
+                    } else {
+                        url = "autumnboard://open-app?bundle=\(app.bundle)&hash=\(hash)"
+                    }
                 }
                 
                 do {
@@ -187,7 +204,7 @@ class ThemeBuilder {
                 if decoded.contains(app.bundle) {
                     continue
                 } else {
-                    appsToInclude.append(ThemeApp(name: app.name, bundle: app.bundle))
+                    appsToInclude.append(ThemeApp(name: app.name, bundle: app.bundle, urlScheme: app.urlScheme))
                 }
             }
             

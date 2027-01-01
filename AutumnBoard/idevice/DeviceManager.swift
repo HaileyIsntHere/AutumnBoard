@@ -532,7 +532,7 @@ final class DeviceManager: ObservableObject {
     }
 
     
-    func listApps(gettaskallow: Bool = true) throws -> [ThemeApp] {
+    func listApps(gettaskallow: Bool = false) throws -> [ThemeApp] {
         var client: InstallationProxyClientHandle? = nil
         let error = usingRemotePairing ? installation_proxy_connect_rsd(adapter, handshake, &client) : installation_proxy_connect(provider, &client)
         if let error = error?.pointee {
@@ -575,6 +575,8 @@ final class DeviceManager: ObservableObject {
             }
             let bundleID = String(cString: bidCString)
             free(bidC)
+            
+            let urlTypes = plist_dict_get_item(app, "CFBundleURLTypes")
 
             var appName = "Unknown"
             if let nameNode = plist_dict_get_item(app, "CFBundleName") {
@@ -585,8 +587,24 @@ final class DeviceManager: ObservableObject {
                 }
                 free(nameC)
             }
+            
+            var urlScheme: String? = nil
+            if let schemeNode = plist_dict_get_item(app, "CFBundleURLTypes") {
+                var schemeC: UnsafeMutablePointer<CChar>? = nil
+                if let urlType = plist_array_get_item(schemeNode, 0) {
+                    if let urlSchemes = plist_dict_get_item(urlType, "CFBundleURLSchemes") {
+                        if let firstScheme = plist_array_get_item(urlSchemes, 0) {
+                            plist_get_string_val(firstScheme, &schemeC)
+                            if let schemeCString = schemeC, schemeCString[0] != 0 {
+                                urlScheme = String(cString: schemeCString)
+                            }
+                        }
+                    }
+                }
+                free(schemeC)
+            }
 
-            let newApp = ThemeApp(name: appName, bundle: bundleID)
+            let newApp = ThemeApp(name: appName, bundle: bundleID, urlScheme: urlScheme)
             apps.append(newApp)
         }
 

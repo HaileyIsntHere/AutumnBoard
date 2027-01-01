@@ -12,9 +12,10 @@ struct SettingsView: View {
     @AppStorage("LCMode") private var lcMode: Bool = false
     @State private var pickerShown: Bool = false
     @State private var deletePresented: Bool = false
+    @State private var navPath = NavigationPath()
     
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $navPath) {
             VStack(spacing: 20) {
                 Image(systemName: "gearshape.fill")
                     .resizable()
@@ -32,6 +33,12 @@ struct SettingsView: View {
                     Section("Pairing") {
                         Button("Import Pairing File") {
                             pickerShown = true
+                        }
+                    }
+                    
+                    Section("Exceptions") {
+                        NavigationLink("Manage Exceptions") {
+                            ExceptionView()
                         }
                     }
                     

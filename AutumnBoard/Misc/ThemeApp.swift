@@ -7,8 +7,9 @@
 
 import Foundation
 
-struct ThemeApp: Identifiable {
+struct ThemeApp: Identifiable, Hashable {
     let id = UUID()
     let name: String
     let bundle: String
+    let urlScheme: String?
 }
